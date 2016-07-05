@@ -24,6 +24,13 @@ All state read/write including the timer operation must be atomic operations, th
 
 ### Log accessing pattern
 
-### Raft & Log
+Raft requires very simple log store accessing, either sequential read or sequential write, write is for client request (leader) or appendEntries RPC (follower), while read is for sending AppendEntriesRequest (leader), so only leader has read & write at the same time. usually, if all servers in the same cluster are not left behind too much, then buffering the logs or even having all lots in memory will do a great help, since we have log compaction, so we may not need to worry about the memory usage (if that will not affect the state machine's work)
 
 ### What can be paralleled
+
+Parallization is only meaningful for leaders, as followers usually just receive logs from leader which cannot be parallized (as the logs MUST be sequentially written)
+1. Receiving Client Request and Committing logs
+2. Receiving AppendEntries responses from all followers (so that the committing could be faster)
+3. Sending the AppendEntries requests to all followers
+
+The implementation for Raft has most of the optimization, except #2, however, for #2, since we are using background committing, so handling AppendEntires response will not take long (we anyway need locks to guarantee atomic operations on state object).
