@@ -29,8 +29,8 @@ Raft requires very simple log store accessing, either sequential read or sequent
 ### What can be paralleled
 
 Parallization is only meaningful for leaders, as followers usually just receive logs from leader which cannot be parallized (as the logs MUST be sequentially written)
-1. Receiving Client Request and Committing logs
-2. Receiving AppendEntries responses from all followers (so that the committing could be faster)
-3. Sending the AppendEntries requests to all followers
+* Receiving Client Request and Committing logs
+* Receiving AppendEntries responses from all followers, so that the committing could be faster
+* Sending the AppendEntries requests to all followers
 
 The implementation for Raft has most of the optimization, except #2, however, for #2, since we are using background committing, so handling AppendEntires response will not take long (we anyway need locks to guarantee atomic operations on state object).
