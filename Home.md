@@ -1,3 +1,4 @@
 Welcome to the jraft wiki!
 
 * [Jraft & Cornerston Projects](https://github.com/andy-yx-chen/jraft/wiki/Jraft-&-Cornerstone-Projects)
+* [Committed Config Only](https://github.com/andy-yx-chen/jraft/wiki/Why-Committed-Config-Only%3F)
