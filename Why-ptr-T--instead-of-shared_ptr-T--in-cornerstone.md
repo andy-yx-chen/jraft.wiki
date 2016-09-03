@@ -8,14 +8,7 @@ There were several things drive me to idea of ptr<T> instead of shared_ptr<T>
 
 I only did the perf test under Windows (msvc++ 14.0) between shared_ptr and ptr, with "-Ox", I found ptr has more than 20% better than shared_ptr with the following test code, one possible solution is make your ctor private and friend to make_share
 
-`#include "ptr.hxx"
-#include <memory>
-#include <iostream>
-#include <chrono>
-#include <vector>
-#include <thread>
-
-using namespace std;
+`using namespace std;
 
 namespace sharedptr {
     class Class2;
